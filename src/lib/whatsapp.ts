@@ -30,29 +30,48 @@ export type BookingDetails = {
   note: string;
 };
 
+const cardRule = "──────────────";
+
+function cardField(label: string, value: string) {
+  return [`*${label}*`, value];
+}
+
 export function buildWhatsAppMessage(details: BookingDetails) {
+  const timeLabel =
+    details.time && details.time in bookingTimeLabels
+      ? bookingTimeLabels[details.time as keyof typeof bookingTimeLabels]
+      : details.time || "Flexible";
+
   const lines = [
-    `Hello ${salon.fullName},`,
+    `*${salon.name.toUpperCase()}*`,
+    "_Unisex Salon & Academy · Satara_",
     "",
-    "I would like to book an appointment.",
+    cardRule,
+    "*Appointment card*",
+    cardRule,
     "",
-    "Customer details",
-    `Name: ${details.name}`,
-    `Mobile: ${details.phone}`,
-    `Service: ${details.service}`,
-    `Preferred date: ${details.date || "Flexible"}`,
-    `Preferred time: ${
-      details.time && details.time in bookingTimeLabels
-        ? bookingTimeLabels[details.time as keyof typeof bookingTimeLabels]
-        : details.time || "Flexible"
-    }`,
+    ...cardField("Name", details.name),
+    "",
+    ...cardField("Mobile", details.phone),
+    "",
+    ...cardField("Service", details.service),
+    "",
+    ...cardField("Preferred date", details.date || "Flexible"),
+    "",
+    ...cardField("Preferred time", timeLabel),
   ];
 
   if (details.note.trim()) {
-    lines.push(`Note: ${details.note.trim()}`);
+    lines.push("", ...cardField("Note", details.note.trim()));
   }
 
-  lines.push("", "Please confirm the available slot. Thank you.");
+  lines.push(
+    "",
+    cardRule,
+    "Please confirm the available slot.",
+    "Thank you.",
+  );
+
   return lines.join("\n");
 }
 

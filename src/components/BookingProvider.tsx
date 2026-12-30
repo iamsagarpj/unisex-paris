@@ -108,8 +108,8 @@ export default function BookingProvider({ children }: { children: ReactNode }) {
                 <p className="text-[10px] uppercase tracking-[0.28em] text-gold-deep">WhatsApp booking</p>
                 <h2 className="mt-1 font-display text-3xl text-ink">Share your details</h2>
                 <p className="mt-2 text-sm leading-6 text-muted">
-                  We will open WhatsApp with your name, mobile, service, and preferred time so the
-                  salon can confirm your slot.
+                  We will open WhatsApp with a Divine Paris appointment card that includes your name,
+                  mobile, service, and preferred time.
                 </p>
               </div>
               <button
