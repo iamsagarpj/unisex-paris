@@ -19,7 +19,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition ${
+      className={`fixed inset-x-0 top-0 z-50 w-full max-w-full transition ${
         scrolled || open
           ? "bg-cream/92 shadow-[0_10px_40px_rgba(18,14,11,0.08)] backdrop-blur-xl"
           : "bg-cream/70 backdrop-blur-md md:bg-transparent md:backdrop-blur-none"

@@ -43,10 +43,15 @@ export default function BookingProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!open) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const html = document.documentElement;
+    const body = document.body;
+    const previousHtml = html.style.overflow;
+    const previousBody = body.style.overflow;
+    html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = previous;
+      html.style.overflow = previousHtml;
+      body.style.overflow = previousBody;
     };
   }, [open]);
 
@@ -95,14 +100,14 @@ export default function BookingProvider({ children }: { children: ReactNode }) {
     <BookingContext.Provider value={value}>
       {children}
       {open ? (
-        <div className="fixed inset-0 z-[70] flex items-end justify-center bg-ink/55 p-0 backdrop-blur-sm md:items-center md:p-6">
+        <div className="fixed inset-0 z-[70] flex w-full max-w-full items-end justify-center overflow-x-hidden bg-ink/55 p-0 backdrop-blur-sm md:items-center md:p-6">
           <button
             type="button"
             aria-label="Close booking form"
             className="absolute inset-0"
             onClick={() => setOpen(false)}
           />
-          <div className="relative z-10 max-h-[92svh] w-full overflow-y-auto rounded-t-[28px] border border-gold/20 bg-cream p-5 shadow-2xl md:max-w-lg md:rounded-[28px] md:p-7">
+          <div className="relative z-10 max-h-[92svh] w-full max-w-full overflow-x-hidden overflow-y-auto rounded-t-[28px] border border-gold/20 bg-cream p-5 shadow-2xl md:max-w-lg md:rounded-[28px] md:p-7">
             <div className="mb-5 flex items-start justify-between gap-4">
               <div>
                 <p className="text-[10px] uppercase tracking-[0.28em] text-gold-deep">WhatsApp booking</p>
@@ -129,7 +134,7 @@ export default function BookingProvider({ children }: { children: ReactNode }) {
                   name="name"
                   required
                   autoComplete="name"
-                  className="mt-1 w-full rounded-2xl border border-gold/20 bg-ivory px-4 py-3 text-sm text-ink outline-none focus:border-gold"
+                  className="mt-1 w-full min-w-0 rounded-2xl border border-gold/20 bg-ivory px-4 py-3 text-base text-ink outline-none focus:border-gold"
                   placeholder="Your name"
                 />
               </label>
@@ -140,7 +145,7 @@ export default function BookingProvider({ children }: { children: ReactNode }) {
                   required
                   inputMode="tel"
                   autoComplete="tel"
-                  className="mt-1 w-full rounded-2xl border border-gold/20 bg-ivory px-4 py-3 text-sm text-ink outline-none focus:border-gold"
+                  className="mt-1 w-full min-w-0 rounded-2xl border border-gold/20 bg-ivory px-4 py-3 text-base text-ink outline-none focus:border-gold"
                   placeholder="10-digit mobile number"
                 />
               </label>
@@ -150,7 +155,7 @@ export default function BookingProvider({ children }: { children: ReactNode }) {
                   name="service"
                   value={service}
                   onChange={(event) => setService(event.target.value)}
-                  className="mt-1 w-full rounded-2xl border border-gold/20 bg-ivory px-4 py-3 text-sm text-ink outline-none focus:border-gold"
+                  className="mt-1 w-full min-w-0 rounded-2xl border border-gold/20 bg-ivory px-4 py-3 text-base text-ink outline-none focus:border-gold"
                 >
                   {bookingServices.map((item) => (
                     <option key={item} value={item}>
@@ -165,7 +170,7 @@ export default function BookingProvider({ children }: { children: ReactNode }) {
                   <input
                     name="date"
                     type="date"
-                    className="mt-1 w-full rounded-2xl border border-gold/20 bg-ivory px-3 py-3 text-sm text-ink outline-none focus:border-gold"
+                    className="mt-1 w-full min-w-0 rounded-2xl border border-gold/20 bg-ivory px-3 py-3 text-base text-ink outline-none focus:border-gold"
                   />
                 </label>
                 <label className="block text-xs uppercase tracking-[0.18em] text-muted">
@@ -173,7 +178,7 @@ export default function BookingProvider({ children }: { children: ReactNode }) {
                   <select
                     name="time"
                     defaultValue={bookingTimes[2]}
-                    className="mt-1 w-full rounded-2xl border border-gold/20 bg-ivory px-3 py-3 text-sm text-ink outline-none focus:border-gold"
+                    className="mt-1 w-full min-w-0 rounded-2xl border border-gold/20 bg-ivory px-3 py-3 text-base text-ink outline-none focus:border-gold"
                   >
                     {bookingTimes.map((item) => (
                       <option key={item} value={item}>
@@ -188,7 +193,7 @@ export default function BookingProvider({ children }: { children: ReactNode }) {
                 <textarea
                   name="note"
                   rows={3}
-                  className="mt-1 w-full resize-none rounded-2xl border border-gold/20 bg-ivory px-4 py-3 text-sm text-ink outline-none focus:border-gold"
+                  className="mt-1 w-full min-w-0 resize-none rounded-2xl border border-gold/20 bg-ivory px-4 py-3 text-base text-ink outline-none focus:border-gold"
                   placeholder="Occasion, hair length, or any preference"
                 />
               </label>

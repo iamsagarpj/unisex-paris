@@ -28,10 +28,10 @@ export default function Home() {
     <BookingProvider>
       <Navbar />
       <Hero />
-      <div className="md:hidden">
+      <div className="clip-x md:hidden">
         <LookStrip />
       </div>
-      <div className="overflow-hidden border-y border-gold/15 bg-ivory py-3 sm:py-4">
+      <div className="clip-x overflow-hidden border-y border-gold/15 bg-ivory py-3 sm:py-4">
         <div className="marquee gap-8 text-[10px] uppercase tracking-[0.32em] text-gold-deep sm:gap-10 sm:text-[11px] sm:tracking-[0.38em]">
           {[...marquee, ...marquee].map((item, index) => (
             <span key={`${item}-${index}`} className="px-4 sm:px-6">
@@ -40,7 +40,7 @@ export default function Home() {
           ))}
         </div>
       </div>
-      <div className="hidden md:block">
+      <div className="clip-x hidden md:block">
         <LookStrip />
       </div>
       <Offerings />

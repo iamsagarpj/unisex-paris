@@ -4,7 +4,7 @@ import { MessageCircle, Phone } from "lucide-react";
 
 export default function MobileBar() {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-gold/20 bg-cream/95 px-3 pb-[calc(10px+env(safe-area-inset-bottom))] pt-2 backdrop-blur-xl md:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-50 w-full max-w-full border-t border-gold/20 bg-cream/95 px-3 pb-[calc(10px+env(safe-area-inset-bottom))] pt-2 backdrop-blur-xl md:hidden">
       <div className="mx-auto grid max-w-lg grid-cols-3 gap-2">
         <a
           href={salon.phoneHref}

@@ -76,6 +76,7 @@ export default function ImageRail({
 
   return (
     <div
+      className="min-w-0 max-w-full overflow-x-clip"
       onPointerDown={() => setPaused(true)}
       onPointerUp={() => window.setTimeout(() => setPaused(false), 2800)}
       onMouseEnter={() => setPaused(true)}

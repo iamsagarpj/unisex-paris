@@ -35,6 +35,10 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
 }
 
 @media (min-width: 768px) {
@@ -49,13 +53,16 @@ section[id] {
 
 body {
   margin: 0;
+  width: 100%;
+  max-width: 100%;
   background:
     radial-gradient(circle at top right, rgba(232, 207, 192, 0.45), transparent 32%),
     radial-gradient(circle at 10% 20%, rgba(196, 162, 101, 0.12), transparent 28%),
     var(--cream);
   color: var(--ink);
   font-family: var(--font-manrope), sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
   padding-bottom: calc(76px + env(safe-area-inset-bottom));
 }
 
@@ -113,14 +120,21 @@ body {
 .marquee {
   display: flex;
   width: max-content;
+  max-width: none;
   animation: marquee 32s linear infinite;
 }
 
 .image-strip {
   display: flex;
   width: max-content;
+  max-width: none;
   gap: 12px;
   animation: strip 42s linear infinite;
+}
+
+.clip-x {
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 .image-strip:hover,
@@ -183,12 +197,17 @@ body {
 .rail {
   display: flex;
   gap: 14px;
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   padding: 8px 4px 18px;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
+  touch-action: pan-x pan-y;
 }
 
 .rail::-webkit-scrollbar {
@@ -240,9 +259,22 @@ body {
 .chip-row {
   display: flex;
   gap: 8px;
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
   padding-bottom: 4px;
   scrollbar-width: none;
+  touch-action: pan-x pan-y;
+}
+
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }
 
 .chip-row::-webkit-scrollbar {

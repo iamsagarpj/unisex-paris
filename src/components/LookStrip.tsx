@@ -5,7 +5,7 @@ export default function LookStrip() {
   const looks = [...salonWork, ...salonWork];
 
   return (
-    <section className="overflow-hidden border-y border-gold/15 bg-ink py-3 md:py-4">
+    <section className="clip-x overflow-hidden border-y border-gold/15 bg-ink py-3 md:py-4">
       <div className="image-strip">
         {looks.map((look, index) => (
           <figure
